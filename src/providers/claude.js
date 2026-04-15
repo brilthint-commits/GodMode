@@ -8,11 +8,11 @@ class Claude extends Provider {
 	static url = 'https://console.anthropic.com/chat/new';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
     var inputElement = document.querySelector('div.ProseMirror')
 		if (inputElement) {
-			inputElement.innerHTML = \`${input}\`
+			inputElement.textContent = \`${safeInput}\`
 		}
 		}`);
 	}

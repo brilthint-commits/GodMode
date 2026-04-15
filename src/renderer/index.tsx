@@ -16,6 +16,9 @@ window.electron.ipcRenderer.on('perplexity-llama2', (args) => {
 	// comes from main.ts ipcMain.on('prompt-hidden-chat',...) sendFn(responseHTML, responseText)
 	var target = document.getElementById('streamingPromptResponseContainer');
 	if (target) {
-		target.innerHTML = args as string;
+		target.textContent = '';
+		const sanitized = document.createElement('div');
+		sanitized.textContent = args as string;
+		target.appendChild(sanitized);
 	}
 });

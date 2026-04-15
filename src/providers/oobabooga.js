@@ -14,13 +14,12 @@ class OobaBooga extends Provider {
   Factual answer:`;
 
 	static handleInput(input) {
+		const safeInput = this.sanitizeForJS(this.templateFn(input));
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('#main textarea');
         if (inputElement) {
           const inputEvent = new Event('input', { bubbles: true });
-          inputElement.value = \`${this.templateFn(
-						input,
-					)}\`; // must be escaped backticks to support multiline
+          inputElement.value = \`${safeInput}\`; // must be escaped backticks to support multiline
           inputElement.dispatchEvent(inputEvent);
         }
       }`);

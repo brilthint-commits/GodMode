@@ -9,11 +9,12 @@ class LeptonLlama extends Provider {
 
 	static handleInput(input) {
 		try {
+			const safeInput = this.sanitizeForJS(input);
 			this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[placeholder*="Send a message"]');
         if (inputElement) {
 					var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-					nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+					nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 					var event = new Event('input', { bubbles: true});
 					inputElement.dispatchEvent(event);
         }
@@ -25,9 +26,10 @@ class LeptonLlama extends Provider {
 
 	static codeForInputElement = `var inputElement = document.querySelector('textarea[placeholder*="Ask"]');`;
 	static codeForSetInputElementValue(prompt) {
+		const safePrompt = this.sanitizeForJS(prompt);
 		return `
 		var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-		nativeTextAreaValueSetter.call(inputElement, \`${prompt}\`);
+		nativeTextAreaValueSetter.call(inputElement, \`${safePrompt}\`);
 		var event = new Event('input', { bubbles: true});
 		inputElement.dispatchEvent(event);
 		`;

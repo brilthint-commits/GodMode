@@ -140,6 +140,11 @@ if (isDebug) {
 	require('electron-debug')();
 }
 
+const domainallowlist = [
+	'https://accounts.google.com',
+	'https://login.live.com',
+];
+
 const installExtensions = async () => {
 	const installer = require('electron-devtools-installer');
 	const forceDownload = !!process.env.UPGRADE_EXTENSIONS;
@@ -183,6 +188,7 @@ const createWindow = async () => {
 		webPreferences: {
 			webviewTag: true,
 			nodeIntegration: true,
+			contextIsolation: true,
 			preload,
 		},
 	});
@@ -240,14 +246,10 @@ app.on('web-contents-created', (event, contents) => {
 	if (contents.getType() === 'webview') {
 		contextMenu({
 			window: contents,
-			showInspectElement: true,
+			showInspectElement: isDebug,
 		});
 	}
 
-	const domainallowlist = [
-		'https://accounts.google.com',
-		'https://login.live.com',
-	];
 	contents.setWindowOpenHandler(({ url }) => {
 		// return allow if url starts with domainallowlist member. for SSO
 		if (domainallowlist.some((domain) => url.startsWith(domain))) {

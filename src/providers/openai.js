@@ -8,12 +8,12 @@ class OpenAI extends Provider {
 	static url = 'https://chat.openai.com/?model=gpt-4-code-interpreter'; // TODO - let people switch
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('#prompt-textarea');
         if (inputElement) {
           const inputEvent = new Event('input', { bubbles: true });
-          inputElement.value = \`${input}\`; // must be escaped backticks to support multiline
+          inputElement.value = \`${safeInput}\`; // must be escaped backticks to support multiline
           inputElement.dispatchEvent(inputEvent);
         }
       }`);

@@ -8,7 +8,7 @@ class Phind extends Provider {
 	static url = 'https://www.phind.com/';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[placeholder*="Describe your task in detail. What are you stuck on"]');
         if (!inputElement) {
@@ -18,7 +18,7 @@ class Phind extends Provider {
           var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
           var event = new Event('input', { bubbles: true});
 
-          nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+          nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
           inputElement.dispatchEvent(event);
         }
 

@@ -8,11 +8,12 @@ class OpenRouter extends Provider {
 	static url = 'https://openrouter.ai/playground';
 
 	static handleInput(input) {
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[placeholder*="Chat or prompt"]'); // can be "Ask anything" or "Ask follow-up"
         if (inputElement) {
 					var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-					nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+					nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 					var event = new Event('input', { bubbles: true});
 					inputElement.dispatchEvent(event);
         }

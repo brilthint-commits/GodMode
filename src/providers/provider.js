@@ -11,6 +11,20 @@ class Provider {
 
 	static url = '';
 
+	/**
+	 * Sanitize a string so it can be safely interpolated inside a JS
+	 * template literal (`...`) executed via executeJavaScript().
+	 * Escapes backslashes, backticks, and ${} expressions to prevent
+	 * code injection through user-controlled input.
+	 */
+	static sanitizeForJS(str) {
+		if (typeof str !== 'string') return '';
+		return str
+			.replace(/\\/g, '\\\\')
+			.replace(/`/g, '\\`')
+			.replace(/\$\{/g, '\\${');
+	}
+
 	static paneId() {
 		return `${this.name.toLowerCase()}Pane`;
 	}

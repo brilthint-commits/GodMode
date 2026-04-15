@@ -8,15 +8,15 @@ class Bard extends Provider {
 	static url = 'https://bard.google.com';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
       var inputElement = document.querySelector(".ql-editor.textarea");
       if (inputElement) {
         const inputEvent = new Event('input', { bubbles: true });
-        inputElement.value = \`${input}\`; // must be escaped backticks to support multiline
+        inputElement.value = \`${safeInput}\`; // must be escaped backticks to support multiline
         inputElement.dispatchEvent(inputEvent);
         // bard is weird
-        inputElement.querySelector('p').textContent = \`${input}\`
+        inputElement.querySelector('p').textContent = \`${safeInput}\`
       }
     }
       `);
