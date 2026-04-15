@@ -8,11 +8,11 @@ class Claude2 extends Provider {
 	static url = 'https://claude.ai/chats/';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
     var inputElement = document.querySelector('div.ProseMirror')
 		if (inputElement) {
-			inputElement.innerHTML = \`${input}\`
+			inputElement.textContent = \`${safeInput}\`
 		}
 	}`);
 	}

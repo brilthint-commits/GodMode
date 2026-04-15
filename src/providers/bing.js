@@ -8,6 +8,7 @@ class Bing extends Provider {
 	static url = 'https://bing.com/chat';
 
 	static handleInput(input) {
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
 			// Simulate user input
 			function simulateUserInput(element, text) {
@@ -30,7 +31,7 @@ class Bing extends Provider {
 			var inputElement = textInputDOM ? textInputDOM.shadowRoot.querySelector('#searchbox') : inputDOM.shadowRoot.querySelector('#searchbox');
 
 			if (inputElement) {
-				simulateUserInput(inputElement, \`${input}\`);
+				simulateUserInput(inputElement, \`${safeInput}\`);
 			}
     }
 		`);

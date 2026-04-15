@@ -8,12 +8,12 @@ class YouChat extends Provider {
 	static url = 'https://you.com/chat/';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[placeholder*="Ask me anything..."]');
         if (inputElement) {
 					var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-					nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+					nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 
 					var event = new Event('input', { bubbles: true});
 					inputElement.dispatchEvent(event);

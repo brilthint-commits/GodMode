@@ -8,11 +8,12 @@ class InflectionPi extends Provider {
 	static url = 'https://pi.ai/talk/';
 
 	static handleInput(input) {
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[placeholder="Talk with Pi"]');
         if (inputElement) {
 					var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-					nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+					nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 
 					var event = new Event('input', { bubbles: true});
 					inputElement.dispatchEvent(event);

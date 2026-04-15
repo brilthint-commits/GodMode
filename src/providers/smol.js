@@ -8,7 +8,7 @@ class SmolTalk extends Provider {
 	static url = 'https://smoltalk.vercel.app/';
 
 	static handleInput(input) {
-		const fullName = this.fullName;
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
 		var inputElement = document.querySelector('#smol-inputbox')
 		if (inputElement) {
@@ -17,7 +17,7 @@ class SmolTalk extends Provider {
 			var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
 			var event = new Event('input', { bubbles: true});
 
-			nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+			nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 			inputElement.dispatchEvent(event);
 		}
 	}`);

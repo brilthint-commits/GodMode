@@ -69,9 +69,8 @@ export default function Layout() {
 		enabledProviders.forEach((provider) => {
 			// Call provider-specific CSS handling and custom paste setup
 			try {
-				// regex to sanitize superprompt from backticks since we will put it into a template string
-				// solves https://github.com/smol-ai/GodMode/issues/218
-				provider.handleInput(superprompt.replace(/`/g, '\\`'));
+				// sanitizeForJS in the provider handles escaping now
+				provider.handleInput(superprompt);
 			} catch (err) {
 				console.error('error settling ' + provider.paneId(), err);
 			}

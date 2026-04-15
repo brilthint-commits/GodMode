@@ -8,11 +8,12 @@ class Falcon180BSpace extends Provider {
 	static url = 'https://tiiuae-falcon-180b-demo.hf.space/?__theme=dark';
 
 	static handleInput(input) {
+		const safeInput = this.sanitizeForJS(input);
 		this.getWebview().executeJavaScript(`{
         var inputElement = document.querySelector('textarea[data-testid="textbox"]');
         if (inputElement) {
 					var nativeTextAreaValueSetter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set;
-					nativeTextAreaValueSetter.call(inputElement, \`${input}\`);
+					nativeTextAreaValueSetter.call(inputElement, \`${safeInput}\`);
 
 					var event = new Event('input', { bubbles: true});
 					inputElement.dispatchEvent(event);
